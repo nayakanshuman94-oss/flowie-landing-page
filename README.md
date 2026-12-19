@@ -19,6 +19,12 @@ No build step, no cookies, no analytics, no third-party requests. Hosted on Netl
 ## Light and dark
 The site follows the visitor's system setting. The switch in the top-right corner overrides it and is remembered (localStorage key `flowie-theme`) across all pages.
 
+## Publishing the `live` branch
+1. Fill the stats from Play Console: downloads, average rating, number of reviews, number of countries (yellow `[...]` in the stats strip, under the Google Play button and in the Reviews summary).
+2. Reviews: paste six real reviews from Google Play, word for word, with the reviewer's first name and month. Never write or edit reviews yourself. Each card has a hint for the topic to pick. Set the rating-breakdown bar widths (`style="width:82%"` …) from Play Console.
+3. Replace the drawn Play button (two places) with Google's official "Get it on Google Play" badge image from https://play.google.com/intl/en_us/badges/.
+4. Deploy this branch instead of `main`.
+
 ## Placeholders to fill before going public
 Yellow-highlighted `[...]` text: name / business name, postal address, contact email, phone, effective dates, retention periods, site address, and the email tool (Brevo) in Privacy Policy section 4.
 

@@ -3,11 +3,11 @@
   LAUNCH SWITCH: data-mode="waitlist" before launch, data-mode="live" after Flowie is on Google Play.
   live mode shows the Google Play badge, the stats strip and hides the waitlist form.
 -->
-<html lang="en" data-mode="waitlist">
+<html lang="en" data-mode="live">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Flowie: Habit Tracker for Android · Fallen, not finished.</title>
+<title>Flowie: Habit Tracker for Android · Get it on Google Play</title>
 <meta name="description" content="Flowie is a gentle habit tracker for Android. Miss a day, pick up the next, and help a little flying squirrel find its way home with every check-in. Your habits stay on your phone.">
 <meta name="theme-color" content="#FFF6EE" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15100D" media="(prefers-color-scheme: dark)">
@@ -91,6 +91,8 @@ h1,h2,h3{font-family:var(--display);line-height:1.08;margin:0;letter-spacing:-.0
 [data-mode="live"] .waitlist-only{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .todo{background:#FFF3C4;color:#5A4500;padding:0 4px;border-radius:4px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .todo{background:#5A4500;color:#FFF3C4}}
+:root[data-theme=dark] .todo{background:#5A4500;color:#FFF3C4}
 
 /* header */
 .top{position:sticky;top:0;z-index:20;background:var(--header-bg);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
@@ -372,8 +374,31 @@ html:not(.js) .tour-dots{display:none}
 .rc-bars{display:flex;align-items:flex-end;gap:.3em;height:6.4em;margin-top:.7em;background:var(--sc-panel);border:1px solid var(--sc-border);border-radius:.9em;padding:.6em .7em}
 .rc-bars i{flex:1;border-radius:.2em .2em 0 0;background:var(--sc-h3)}
 
+
+/* play store stats + reviews (live) */
+.stat strong{display:flex;align-items:center;gap:6px}
+.stat-star{width:34px;height:34px;fill:var(--gold);stroke:none}
+.rev-grid{display:grid;grid-template-columns:300px 1fr;gap:22px;margin-top:44px;align-items:start}
+.rev-sum{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:28px;position:sticky;top:96px}
+.rev-sum strong{display:block;font:800 64px/1 var(--display)}
+.rev-sum .stars svg{width:22px;height:22px}
+.rev-sum p{color:var(--mid);margin:8px 0 18px;font-weight:600}
+.bars{display:grid;gap:7px;margin-bottom:22px}
+.bar{display:flex;align-items:center;gap:10px;font:700 13px var(--display);color:var(--mid)}
+.bar i{flex:1;height:8px;border-radius:8px;background:var(--surface2);overflow:hidden}
+.bar b{display:block;height:100%;background:var(--gold);border-radius:8px}
+.rev-sum .btn{width:100%}
+.rev-list{columns:2;column-gap:18px}
+.rev{break-inside:avoid;margin:0 0 18px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:22px}
+.rev .stars svg{width:17px;height:17px}
+.rev blockquote{margin:12px 0 16px;font-size:16.5px;line-height:1.55}
+.rev figcaption{display:flex;flex-direction:column;font-size:14px;color:var(--mid)}
+.rev figcaption b{font:700 16px var(--display);color:var(--ink)}
+
 /* responsive */
 @media (max-width:980px){
+  .rev-grid{grid-template-columns:1fr}
+  .rev-sum{position:static}
   .tour-grid{grid-template-columns:1fr minmax(0,340px);gap:32px}
   .hero .wrap,.priv .wrap{grid-template-columns:1fr}
   .stage{height:600px;max-width:520px;margin:0 auto;width:100%}
@@ -381,6 +406,7 @@ html:not(.js) .tour-dots{display:none}
   footer .cols{grid-template-columns:1fr 1fr}
 }
 @media (max-width:720px){
+  .rev-list{columns:1}
   .tour{height:calc(var(--n) * 85svh + 10svh)}
   .tour-pin{top:70px;height:calc(100svh - 70px);align-items:flex-start;padding-top:16px}
   .tour-grid{grid-template-columns:1fr;gap:14px}
@@ -459,6 +485,7 @@ html:not(.js) .tour-dots{display:none}
     <nav aria-label="Main">
       <a href="#features">Features</a>
       <a href="#stats">Stats</a>
+      <a href="#reviews">Reviews</a>
       <a href="#privacy">Privacy</a>
       <a href="#pricing">Free &amp; Pro</a>
       <a href="#faq">FAQ</a>
@@ -548,12 +575,12 @@ html:not(.js) .tour-dots{display:none}
   </div>
 </section>
 
-<!-- STATS (live only) -->
+<!-- STATS (live only): fill from Play Console -->
 <div class="stats live-only">
   <div class="wrap">
     <div class="stat"><strong><span class="todo">[10K+]</span></strong><span>downloads on Google Play</span></div>
-    <div class="stat"><strong><span class="todo">[4.8]</span></strong><span>average rating from <span class="todo">[1,200]</span> reviews</span></div>
-    <div class="stat"><strong><span class="todo">[50K+]</span></strong><span><span class="todo">[habits created]</span></span></div>
+    <div class="stat"><strong><span class="todo">[4.8]</span><svg class="stat-star"><use href="#i-star"/></svg></strong><span>average rating from <span class="todo">[1,200]</span> reviews</span></div>
+    <div class="stat"><strong><span class="todo">[40+]</span></strong><span>countries building habits with Flowie</span></div>
   </div>
 </div>
 
@@ -641,6 +668,31 @@ html:not(.js) .tour-dots{display:none}
         <div class="rc-bars" id="rc-bars"></div>
         <div class="sc-foot"><span>Build habits. Rebuild yourself.</span><b>flowie<i></i></b></div>
       </div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS (live only): paste real Google Play reviews, never write them -->
+<section id="reviews" class="live-only">
+  <div class="wrap">
+    <p class="kicker">Reviews</p>
+    <h2 class="sec-h">What people say on Google Play.</h2>
+    <div class="rev-grid">
+      <div class="rev-sum">
+        <strong><span class="todo">[4.8]</span></strong>
+        <span class="stars" aria-label="5 out of 5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
+        <p>Based on <span class="todo">[1,200]</span> reviews</p>
+        <div class="bars" aria-label="Rating breakdown (placeholder widths)"><div class="bar"><span>5</span><i><b style="width:82%"></b></i></div><div class="bar"><span>4</span><i><b style="width:11%"></b></i></div><div class="bar"><span>3</span><i><b style="width:4%"></b></i></div><div class="bar"><span>2</span><i><b style="width:1%"></b></i></div><div class="bar"><span>1</span><i><b style="width:2%"></b></i></div></div>
+        <a class="btn btn-dark" href="https://play.google.com/store/apps/details?id=com.plasticzombieang.flowie&amp;showAllReviews=true">Read all reviews</a>
+      </div>
+      <div class="rev-list">
+      <figure class="rev"><span class="stars" aria-label="5 out of 5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><blockquote><span class="todo">[A review about coming back after a missed day, copied word for word from Google Play]</span></blockquote><figcaption><b><span class="todo">[First name]</span></b><span><span class="todo">[Month year]</span> · Google Play</span></figcaption></figure>
+      <figure class="rev"><span class="stars" aria-label="5 out of 5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><blockquote><span class="todo">[A review about reminders, copied word for word from Google Play]</span></blockquote><figcaption><b><span class="todo">[First name]</span></b><span><span class="todo">[Month year]</span> · Google Play</span></figcaption></figure>
+      <figure class="rev"><span class="stars" aria-label="5 out of 5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><blockquote><span class="todo">[A review about the Flowie story, copied word for word from Google Play]</span></blockquote><figcaption><b><span class="todo">[First name]</span></b><span><span class="todo">[Month year]</span> · Google Play</span></figcaption></figure>
+      <figure class="rev"><span class="stars" aria-label="5 out of 5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><blockquote><span class="todo">[A review about privacy or not needing an account, copied word for word from Google Play]</span></blockquote><figcaption><b><span class="todo">[First name]</span></b><span><span class="todo">[Month year]</span> · Google Play</span></figcaption></figure>
+      <figure class="rev"><span class="stars" aria-label="5 out of 5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><blockquote><span class="todo">[A review about share cards, copied word for word from Google Play]</span></blockquote><figcaption><b><span class="todo">[First name]</span></b><span><span class="todo">[Month year]</span> · Google Play</span></figcaption></figure>
+      <figure class="rev"><span class="stars" aria-label="5 out of 5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><blockquote><span class="todo">[A review about Analytics or the weekly report, copied word for word from Google Play]</span></blockquote><figcaption><b><span class="todo">[First name]</span></b><span><span class="todo">[Month year]</span> · Google Play</span></figcaption></figure>
       </div>
     </div>
   </div>
@@ -793,7 +845,7 @@ html:not(.js) .tour-dots{display:none}
   }
   /* elements animate in as they scroll into view */
   if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-    var sel='.hero .chip,.hero h1,.hero .lead,#waitlist,.hero .live-only,.stage,.stat,section:not(.tour) .kicker,section:not(.tour) .sec-h,section:not(.tour) .sec-p,.card,.tour-text,.tour-vis,.priv-item,.priv .btn,.plan,.faq details,.cta>*,footer .cols>div';
+    var sel='.hero .chip,.hero h1,.hero .lead,#waitlist,.hero .live-only,.stage,.stat,section:not(.tour) .kicker,section:not(.tour) .sec-h,section:not(.tour) .sec-p,.card,.tour-text,.tour-vis,.priv-item,.priv .btn,.rev-sum,.rev,.plan,.faq details,.cta>*,footer .cols>div';
     var els=[].slice.call(document.querySelectorAll(sel));
     els.forEach(function(el){var sib=[].filter.call(el.parentNode.children,function(x){return els.indexOf(x)>-1});el.style.transitionDelay=Math.min(sib.indexOf(el),6)*70+'ms';el.classList.add('rv')});
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=e.target;t.classList.add('in');io.unobserve(t);setTimeout(function(){t.style.transitionDelay=''},1300)}})},{rootMargin:'0px 0px -8% 0px',threshold:.12});
