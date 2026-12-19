@@ -91,6 +91,8 @@ h1,h2,h3{font-family:var(--display);line-height:1.08;margin:0;letter-spacing:-.0
 [data-mode="live"] .waitlist-only{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .todo{background:#FFF3C4;color:#5A4500;padding:0 4px;border-radius:4px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .todo{background:#5A4500;color:#FFF3C4}}
+:root[data-theme=dark] .todo{background:#5A4500;color:#FFF3C4}
 
 /* header */
 .top{position:sticky;top:0;z-index:20;background:var(--header-bg);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
