@@ -1,0 +1,815 @@
+<!doctype html>
+<!--
+  LAUNCH SWITCH: data-mode="waitlist" before launch, data-mode="live" after Flowie is on Google Play.
+  live mode shows the Google Play badge, the stats strip and hides the waitlist form.
+-->
+<html lang="en" data-mode="waitlist">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flowie: Habit Tracker for Android · Fallen, not finished.</title>
+<meta name="description" content="Flowie is a gentle habit tracker for Android. Miss a day, pick up the next, and help a little flying squirrel find its way home with every check-in. Your habits stay on your phone.">
+<meta name="theme-color" content="#FFF6EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15100D" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Flowie: Fallen, not finished.">
+<meta property="og:description" content="A gentle habit tracker for Android. Your habits stay on your phone.">
+<meta property="og:image" content="assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script>(function(){var d=document.documentElement;d.classList.add("js");try{var t=localStorage.getItem("flowie-theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t)}catch(e){}})()</script>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/baloo2.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Baloo 2";src:url(assets/baloo2.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:Nunito;src:url(assets/nunito.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+:root{
+  --bg:#FFF6EE;--surface:#FFFFFF;--surface2:#FFEADB;--border:#F6DCC4;
+  --ink:#4A2E1C;--mid:#8E6A4B;--low:#C9AB8B;
+  --accent:#FF9D5C;--accent-deep:#F07A35;--accent-ink:#8A430D;
+  --teal:#1B444A;--teal-2:#24575E;--cream:#FFF3E6;
+  --green:#8FCB6A;--green-bg:#E7F5DA;--pink:#FF7F7F;--pink-bg:#FFE2DE;
+  --gold:#FFC24C;--gold-bg:#FFEFCE;--mint:#5FC9B0;--mint-bg:#DCF3EC;--violet:#8F8AE6;--violet-bg:#E9E8FB;
+  --leaf:#C8452F;
+  --header-bg:rgba(255,246,238,.82);--glow1:#FFE1C8;--glow2:#FFEBDD;--halo:#FFE3CF;--peach:#FFE4D2;
+  --shadow:rgba(166,110,60,.14);--shadow-strong:rgba(122,70,30,.28);
+  --btn-bg:#4A2E1C;--btn-ink:#FFF3E6;--pro-bg:#4A2E1C;--pro-ink:#FFF3E6;--pro-sub:#D9BFA8;--err:#B3261E;
+  --bezel-ring:rgba(0,0,0,.06);
+  --c-green:var(--c-green);--c-mint:var(--c-mint);--c-gold:var(--c-gold);--c-pink:var(--c-pink);--c-violet:var(--c-violet);
+  /* the drawn phone screen: Peach Sorbet by day, Bloom Noir at night (the app's own themes) */
+  --a-bg:#FFF6EE;--a-surface:#FFFFFF;--a-ink:#4A2E1C;--a-mid:#8E6A4B;--a-accent:#FF9D5C;--a-accent-ink:#8A430D;--a-today:#FFE4D2;
+  --a-ring:#FF9D5C;--a-ring-p:#FFD3B5;--a-ring-e:#F3E3D5;--a-av-ink:#FFFFFF;--a-date:#F07A35;
+  --a-green:#8FCB6A;--a-green-bg:#E7F5DA;--a-violet:#8F8AE6;--a-violet-bg:#E9E8FB;--a-mint:#5FC9B0;--a-mint-bg:#DCF3EC;
+  --a-gold:#FFC24C;--a-gold-bg:#FFEFCE;--a-pink:#FF7F7F;--a-pink-bg:#FFE2DE;
+  /* share cards: Peach Sorbet by day, Bloom Noir at night */
+  --sc-bg:#FFF6EE;--sc-panel:#FFFFFF;--sc-ink:#4A2E1C;--sc-mid:#8E6A4B;--sc-border:#F6DCC4;--sc-accent:#F07A35;--sc-orbit:rgba(240,122,53,.18);
+  --sc-hab:#8F8AE6;--sc-hab-m:#CFCCF5;--sc-cell:#FFEADB;--sc-h1:#FFE0C7;--sc-h2:#FFC093;--sc-h3:#FF9D5C;--sc-h4:#E0702E;
+  --display:"Baloo 2",ui-rounded,system-ui,sans-serif;--body:Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r-lg:28px;--r-md:20px;--wrap:1160px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
+  --bg:#15100D;--surface:#201813;--surface2:#2A1F18;--border:#3A2B21;
+  --ink:#F6EADF;--mid:#C2A890;--low:#7E6553;--accent:#FF9D5C;--accent-deep:#F58A47;--accent-ink:#FFC9A3;--cream:#F6EADF;
+  --green-bg:#1C2A16;--pink-bg:#2E1A19;--gold-bg:#2E2414;--mint-bg:#142A24;--violet-bg:#1F1E33;
+  --header-bg:rgba(21,16,13,.82);--glow1:#3A2416;--glow2:#271A11;--halo:#4A2C1A;--peach:#3A2416;
+  --shadow:rgba(0,0,0,.35);--shadow-strong:rgba(0,0,0,.55);
+  --btn-bg:#F6EADF;--btn-ink:#2A1F18;--pro-bg:#33251B;--pro-ink:#F6EADF;--pro-sub:#C9A88C;--err:#FF8A80;
+  --bezel-ring:rgba(255,255,255,.10);
+  --c-green:#9AD877;--c-mint:#6FD9BF;--c-gold:#FFC24C;--c-pink:#FF8F8F;--c-violet:#A9A4FF;
+  --a-bg:#101014;--a-surface:#1A1A22;--a-ink:#F4F2FA;--a-mid:#9C97B2;--a-accent:#C9A6FF;--a-accent-ink:#EFE6FF;--a-today:#2C2540;
+  --a-ring:#C9A6FF;--a-ring-p:#5E4D80;--a-ring-e:#2E2E3C;--a-av-ink:#101014;--a-date:#C9A6FF;
+  --a-green:#6FE3B0;--a-green-bg:#16271F;--a-violet:#A9A4FF;--a-violet-bg:#1F1E33;--a-mint:#5FD8F2;--a-mint-bg:#142833;
+  --a-gold:#FFB65C;--a-gold-bg:#2C2114;--a-pink:#FF8FC5;--a-pink-bg:#2B1C29;
+  --sc-bg:#101014;--sc-panel:#1A1A22;--sc-ink:#F4F2FA;--sc-mid:#9C97B2;--sc-border:#2E2E3C;--sc-accent:#C9A6FF;--sc-orbit:rgba(201,166,255,.16);
+  --sc-hab:#A9A4FF;--sc-hab-m:#47446B;--sc-cell:#23232E;--sc-h1:#3A2F55;--sc-h2:#5E4B8A;--sc-h3:#9277C7;--sc-h4:#C9A6FF;}}
+:root[data-theme=dark]{color-scheme:dark;
+  --bg:#15100D;--surface:#201813;--surface2:#2A1F18;--border:#3A2B21;
+  --ink:#F6EADF;--mid:#C2A890;--low:#7E6553;--accent:#FF9D5C;--accent-deep:#F58A47;--accent-ink:#FFC9A3;--cream:#F6EADF;
+  --green-bg:#1C2A16;--pink-bg:#2E1A19;--gold-bg:#2E2414;--mint-bg:#142A24;--violet-bg:#1F1E33;
+  --header-bg:rgba(21,16,13,.82);--glow1:#3A2416;--glow2:#271A11;--halo:#4A2C1A;--peach:#3A2416;
+  --shadow:rgba(0,0,0,.35);--shadow-strong:rgba(0,0,0,.55);
+  --btn-bg:#F6EADF;--btn-ink:#2A1F18;--pro-bg:#33251B;--pro-ink:#F6EADF;--pro-sub:#C9A88C;--err:#FF8A80;
+  --bezel-ring:rgba(255,255,255,.10);
+  --c-green:#9AD877;--c-mint:#6FD9BF;--c-gold:#FFC24C;--c-pink:#FF8F8F;--c-violet:#A9A4FF;
+  --a-bg:#101014;--a-surface:#1A1A22;--a-ink:#F4F2FA;--a-mid:#9C97B2;--a-accent:#C9A6FF;--a-accent-ink:#EFE6FF;--a-today:#2C2540;
+  --a-ring:#C9A6FF;--a-ring-p:#5E4D80;--a-ring-e:#2E2E3C;--a-av-ink:#101014;--a-date:#C9A6FF;
+  --a-green:#6FE3B0;--a-green-bg:#16271F;--a-violet:#A9A4FF;--a-violet-bg:#1F1E33;--a-mint:#5FD8F2;--a-mint-bg:#142833;
+  --a-gold:#FFB65C;--a-gold-bg:#2C2114;--a-pink:#FF8FC5;--a-pink-bg:#2B1C29;
+  --sc-bg:#101014;--sc-panel:#1A1A22;--sc-ink:#F4F2FA;--sc-mid:#9C97B2;--sc-border:#2E2E3C;--sc-accent:#C9A6FF;--sc-orbit:rgba(201,166,255,.16);
+  --sc-hab:#A9A4FF;--sc-hab-m:#47446B;--sc-cell:#23232E;--sc-h1:#3A2F55;--sc-h2:#5E4B8A;--sc-h3:#9277C7;--sc-h4:#C9A6FF;}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth;color-scheme:light dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);line-height:1.08;margin:0;letter-spacing:-.01em}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[data-mode="waitlist"] .live-only{display:none!important}
+[data-mode="live"] .waitlist-only{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.todo{background:#FFF3C4;color:#5A4500;padding:0 4px;border-radius:4px}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--header-bg);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+.top.scrolled{border-bottom-color:var(--border)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:70px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 26px/1 var(--display);color:var(--ink)}
+.brand img{width:38px;height:38px;border-radius:11px}
+.top nav{display:flex;gap:26px;margin-left:auto;font:600 15.5px var(--display)}
+.top nav a{text-decoration:none;color:var(--mid)}
+.top nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;text-decoration:none;font:700 16px/1 var(--display);border-radius:999px;padding:14px 22px;transition:transform .15s,box-shadow .15s,background .15s}
+.btn-dark{background:var(--btn-bg);color:var(--btn-ink)}
+.btn-dark:hover{transform:translateY(-1px);box-shadow:0 8px 20px var(--shadow)}
+.btn-accent{background:var(--accent-deep);color:#fff;box-shadow:0 10px 24px rgba(240,122,53,.35)}
+.btn-accent:hover{background:#E86C24;transform:translateY(-1px)}
+
+/* hero */
+.hero{position:relative;padding:56px 0 40px}
+.hero::before{content:"";position:absolute;inset:-70px 0 auto 0;height:760px;z-index:-1;
+  background:radial-gradient(600px 380px at 78% 30%,var(--glow1) 0,transparent 70%),radial-gradient(520px 340px at 10% 10%,var(--glow2) 0,transparent 70%)}
+.hero .wrap{display:grid;grid-template-columns:1.02fr 1fr;gap:40px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:7px 14px 7px 10px;font:700 13.5px var(--display);color:var(--accent-ink)}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--halo)}
+.hero h1{font-size:clamp(50px,7.2vw,92px);font-weight:800;margin:22px 0 18px}
+.hero h1 em{display:inline-block;font-style:normal;color:var(--accent-deep);position:relative;white-space:nowrap}
+.hero h1 em svg{position:absolute;left:-2%;bottom:-.06em;width:104%;height:.3em;stroke:var(--accent);stroke-width:5;fill:none;stroke-linecap:round}
+.lead{font-size:19.5px;color:var(--mid);max-width:540px;margin:0 0 28px}
+.lead b{color:var(--ink);font-weight:700}
+
+/* waitlist form */
+.wl{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:10px;max-width:520px;box-shadow:0 18px 40px var(--shadow)}
+.wl-row{display:flex;gap:8px}
+.wl input[type=email]{flex:1;min-width:0;border:0;background:transparent;font:600 17px var(--body);color:var(--ink);padding:12px 12px;outline:none}
+.wl input[type=email]::placeholder{color:var(--low)}
+.wl:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px var(--halo),0 18px 40px var(--shadow)}
+.wl-consent{font-size:13.5px;line-height:1.45;color:var(--mid);padding:8px 12px 4px;margin:0}
+.wl-consent a{color:var(--accent-ink)}
+.wl-msg{font:600 15px var(--body);padding:8px;margin:0}
+.wl-msg.err{color:var(--err)}
+.wl-done{display:flex;gap:14px;align-items:center;padding:8px}
+.wl-done img{width:64px}
+.wl-done h3{font-size:22px}
+.wl-done p{margin:2px 0 0;color:var(--mid);font-size:15px}
+.hp{display:none}
+.fine{font-size:13.5px;color:var(--mid);margin:14px 0 0;display:flex;gap:16px;flex-wrap:wrap}
+.fine span{display:inline-flex;align-items:center;gap:6px}
+.fine .ico{width:16px;height:16px;color:var(--accent-deep)}
+
+/* google play (live) */
+.play{display:inline-flex;align-items:center;gap:12px;background:#000;color:#fff;border-radius:12px;padding:10px 20px 10px 16px;text-decoration:none;border:1px solid #A6A6A6}
+.play small{display:block;font:600 11px/1 var(--body);letter-spacing:.06em;text-transform:uppercase}
+.play strong{display:block;font:600 22px/1.1 var(--body)}
+.play-tri{width:28px;height:30px}
+.rating{display:flex;align-items:center;gap:10px;margin-top:16px;font:700 15px var(--display);color:var(--mid)}
+.stars{display:flex;gap:2px;color:var(--gold)}
+.stars svg{width:18px;height:18px;fill:currentColor}
+
+/* phones */
+.stage{position:relative;height:640px}
+.phone{position:absolute;width:280px;aspect-ratio:1080/2424;border-radius:42px;background:#1E1410;padding:9px;box-shadow:0 40px 70px var(--shadow-strong),0 0 0 1px var(--bezel-ring)}
+.phone>.scr{width:100%;height:100%;border-radius:34px;overflow:hidden;position:relative;background:var(--a-bg)}
+.phone>.scr>img{width:100%;height:100%;object-fit:cover}
+.phone::after{content:"";position:absolute;top:19px;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:#000;box-shadow:0 0 0 2px #2a1f1a}
+.p-main{left:50%;top:50px;margin-left:-118px;z-index:3}
+.p-back{left:50%;top:6px;margin-left:66px;transform:rotate(7deg);z-index:2;width:250px}
+.glider{position:absolute;width:200px;left:-34px;top:-8px;z-index:4;animation:glide 7s ease-in-out infinite;filter:drop-shadow(0 16px 18px rgba(120,80,50,.22))}
+.glide-path{position:absolute;left:-90px;top:-40px;width:260px;z-index:1;stroke:var(--accent);stroke-width:2.5;stroke-dasharray:2 10;stroke-linecap:round;fill:none;opacity:.7}
+@keyframes glide{0%,100%{transform:translate(0,0) rotate(-2deg)}50%{transform:translate(14px,12px) rotate(2deg)}}
+.float{position:absolute;z-index:5;background:var(--surface);border-radius:18px;padding:11px 14px;display:flex;align-items:center;gap:11px;box-shadow:0 16px 36px var(--shadow);font:700 14px/1.2 var(--display)}
+.float small{display:block;font:600 12px var(--body);color:var(--mid)}
+.float .badge{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none}
+.f1{left:-16px;bottom:150px;animation:bob 6s ease-in-out infinite}
+.f2{right:-4px;bottom:58px;animation:bob 6s ease-in-out -3s infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* app mock (drawn, not a picture) */
+.app{font-family:var(--display);color:var(--a-ink);padding:38px 14px 0;height:100%;display:flex;flex-direction:column;font-size:12px}
+.app .sb{position:absolute;top:12px;left:22px;right:20px;display:flex;justify-content:space-between;font:700 11px var(--display)}
+.app .sb i{display:inline-block;width:16px;height:8px;border-radius:2px;background:var(--a-ink);margin-left:4px;vertical-align:middle}
+.app .date{color:var(--a-date);font-size:10.5px;font-weight:700}
+.app .hello{display:flex;align-items:center;gap:5px;font-size:16.5px;white-space:nowrap;font-weight:800;margin:0 0 8px}
+.app .hello .ico{width:16px;height:16px;color:var(--a-gold)}
+.app .acts{margin-left:auto;display:flex;gap:6px}
+.app .acts span{width:24px;height:24px;border-radius:50%;background:var(--a-surface);display:grid;place-items:center;color:var(--a-accent-ink);box-shadow:0 2px 6px var(--shadow)}
+.app .acts .ico{width:13px;height:13px}
+.app .wk{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;font-weight:700;margin-bottom:6px}
+.app .wk b{background:var(--a-surface);border-radius:99px;padding:2px 8px;font-size:9.5px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:10px}
+.days div{background:var(--a-surface);border-radius:12px;padding:5px 0 6px;text-align:center;font-size:8.5px;font-weight:700;color:var(--a-mid)}
+.days div.today{background:var(--a-today);color:var(--a-accent-ink)}
+.days span{display:grid;place-items:center;width:21px;height:21px;margin:3px auto 0;border-radius:50%;border:2.5px solid var(--a-ring);font-size:9px;color:var(--a-ink)}
+.days span.p{border-color:var(--a-ring-p)}
+.days span.e{border-color:var(--a-ring-e)}
+.tabs{display:flex;background:var(--a-surface);border-radius:99px;padding:3px;margin-bottom:10px}
+.tabs span{flex:1;text-align:center;padding:5px 0;font-size:10px;font-weight:700;color:var(--a-mid);border-radius:99px}
+.tabs span.on{background:var(--a-accent);color:var(--a-av-ink)}
+.hb{display:flex;align-items:center;gap:9px;border-radius:16px;padding:9px 10px;margin-bottom:7px}
+.hb .av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--a-av-ink);flex:none}
+.hb .av .ico{width:16px;height:16px}
+.hb h4{margin:0;font-size:12px;font-weight:700;line-height:1.1}
+.hb p{margin:0;font:600 9.5px var(--body);color:var(--a-mid)}
+.hb .ck{margin-left:auto;width:24px;height:24px;border-radius:50%;background:var(--a-surface);display:grid;place-items:center;flex:none}
+.hb .ck .ico{width:13px;height:13px;stroke-width:3}
+.hb .ck.done{color:var(--a-av-ink)}
+.app .nav{margin-top:auto;display:flex;justify-content:space-around;align-items:center;padding:10px 0 18px;background:var(--a-surface);margin-left:-14px;margin-right:-14px;border-radius:22px 22px 0 0}
+.app .nav span{color:var(--a-mid)}
+.app .nav .ico{width:16px;height:16px}
+.app .nav .fab{width:40px;height:40px;border-radius:50%;background:var(--a-accent);color:var(--a-av-ink);display:grid;place-items:center;margin-top:-26px;box-shadow:0 8px 16px var(--shadow)}
+
+/* sections */
+section{padding:96px 0}
+.kicker{font:800 14px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-deep);margin:0 0 12px}
+.sec-h{font-size:clamp(36px,4.6vw,56px);font-weight:800;max-width:760px}
+.sec-p{font-size:19px;color:var(--mid);max-width:620px;margin:16px 0 0}
+.center{text-align:center}.center .sec-h,.center .sec-p{margin-left:auto;margin-right:auto}
+
+/* stats (live) */
+.stats{padding:0 0 30px}
+.stats .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:22px 26px}
+.stat strong{display:block;font:800 46px/1 var(--display)}
+.stat span{color:var(--mid);font-weight:700}
+
+/* features */
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:28px 26px 26px}
+.card .ic{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;margin-bottom:18px}
+.card .ic .ico{width:24px;height:24px}
+.card h3{font-size:23px;font-weight:700;margin-bottom:8px}
+.card p{margin:0;color:var(--mid);font-size:16px}
+.fix{display:flex;flex-direction:column}
+.fix .lbl{font:800 12px var(--display);letter-spacing:.07em;text-transform:uppercase;color:var(--low);margin:0 0 4px}
+.fix .lbl.now{color:var(--accent-deep);margin-top:14px;padding-top:14px;border-top:1px dashed var(--border)}
+.fix h3{margin-bottom:0}
+.fix>p:not(.lbl){color:var(--ink);font-size:16.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:16px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:var(--surface2);border-radius:999px;padding:5px 11px;font:700 13px var(--display);color:var(--ink)}
+.tag .ico{width:15px;height:15px;color:var(--accent-deep)}
+.tag .pro{margin-left:2px}
+.pro{display:inline-block;margin-left:6px;font:800 11px var(--display);letter-spacing:.06em;background:var(--btn-bg);color:var(--btn-ink);border-radius:6px;padding:2px 6px;vertical-align:4px}
+
+/* privacy band */
+.priv{background:var(--teal);box-shadow:0 0 0 1px var(--bezel-ring);color:var(--cream);border-radius:40px;margin:0 16px;padding:80px 0;position:relative;overflow:hidden}
+.priv .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.priv .kicker{color:#FFB88A}
+.priv .sec-p{color:#CFE1DF}
+.priv-list{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.priv-item{background:var(--teal-2);border-radius:var(--r-md);padding:22px}
+.priv-item .ico{width:26px;height:26px;color:#FFB88A;margin-bottom:12px}
+.priv-item b{display:block;font:700 19px/1.2 var(--display);margin-bottom:6px;color:#fff}
+.priv-item p{margin:0;font-size:15px;color:#CFE1DF}
+.priv a.btn{margin-top:28px;background:#FFF3E6;color:#1B444A}
+.sleepy{width:150px;margin:30px 0 -80px}
+
+/* plans */
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:48px;max-width:900px;margin-left:auto;margin-right:auto}
+.plan{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:32px}
+.plan.pro{background:var(--pro-bg);color:var(--pro-ink);border-color:var(--pro-bg)}
+.plan h3{font-size:30px;font-weight:800}
+.plan .sub{color:var(--mid);margin:4px 0 20px;font-weight:600}
+.plan.pro .sub{color:var(--pro-sub)}
+.plan ul{list-style:none;padding:0;margin:0;display:grid;gap:11px}
+.plan li{display:flex;gap:10px;align-items:flex-start}
+.plan li .ico{width:20px;height:20px;color:var(--green);stroke-width:2.6;margin-top:3px}
+.plan.pro li .ico{color:var(--accent)}
+
+/* faq */
+.faq{max-width:820px;margin:44px auto 0}
+.faq details{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);margin-bottom:12px;padding:0 24px}
+.faq summary{cursor:pointer;list-style:none;font:700 19px var(--display);padding:20px 30px 20px 0;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:4px;top:50%;width:12px;height:12px;margin-top:-8px;border-right:2.5px solid var(--accent-deep);border-bottom:2.5px solid var(--accent-deep);transform:rotate(45deg);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(-135deg);margin-top:-2px}
+.faq details p{margin:0 0 20px;color:var(--mid)}
+
+/* final cta */
+.cta{background:var(--surface2);border-radius:40px;margin:0 16px;padding:72px 24px;text-align:center;position:relative;overflow:hidden}
+.cta img{width:220px;margin:0 auto 10px}
+.cta .sec-h{margin:0 auto}
+.cta .btn,.cta .play{margin-top:28px}
+
+/* footer */
+footer{padding:64px 0 44px;color:var(--mid);font-size:15px}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+footer h4{font:800 13px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin:0 0 12px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink);text-decoration:underline}
+footer .motto{font:700 18px var(--display);color:var(--ink);margin:10px 0 6px}
+.legal-line{border-top:1px solid var(--border);margin-top:40px;padding-top:22px;font-size:13.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* leaves */
+.leaf{position:absolute;width:22px;fill:var(--leaf);opacity:.55;pointer-events:none;animation:drift 14s linear infinite}
+@keyframes drift{0%{transform:translate(0,-20px) rotate(0)}100%{transform:translate(-60px,220px) rotate(260deg);opacity:0}}
+
+
+/* theme switch + light/dark pictures */
+.tgl{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:transform .2s}
+.tgl:hover{transform:rotate(-12deg)}
+.tgl:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.th-dark{display:none!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .th-light{display:none!important}:root:not([data-theme=light]) .th-dark{display:block!important}}
+:root[data-theme=dark] .th-light{display:none!important}:root[data-theme=dark] .th-dark{display:block!important}
+
+/* scroll-in, like the app's Settings pages */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .7s cubic-bezier(.2,.75,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+
+/* track & share */
+.an-list{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.an-list li{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px 16px;font-weight:700;font-size:15.5px;line-height:1.35}
+.an-list .ico{width:20px;height:20px;color:var(--accent-deep);margin-top:1px}
+.an-phone{position:relative;height:min(560px,calc(100vh - 150px));aspect-ratio:480/964;margin:0 auto}
+.an-phone .phone{position:relative;width:100%;height:100%;aspect-ratio:auto}
+.an-phone .float{left:-46px;bottom:70px}
+.sh{--cw:min(272px,calc((100vh - 170px)*.5625));width:var(--cw);margin:0}
+.sh-img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:22px;box-shadow:0 26px 50px var(--shadow-strong),0 0 0 1px var(--bezel-ring)}
+
+
+.tour{height:calc(var(--n) * 90vh + 10vh);padding:0}
+.tour-pin{position:sticky;top:70px;height:calc(100vh - 70px);display:flex;align-items:center;overflow:hidden}
+.tour-grid{display:grid;grid-template-columns:1fr minmax(0,440px);gap:56px;align-items:center;width:100%}
+.tour-slides,.tour-vis{display:grid}
+.ts,.tv{grid-area:1/1}
+.ts{opacity:0;transform:translateY(18px);transition:opacity .45s ease,transform .55s cubic-bezier(.2,.75,.2,1);pointer-events:none}
+.ts.on{opacity:1;transform:none;pointer-events:auto;transition-delay:.08s}
+.tv{display:grid;place-items:center;opacity:0;transform:translateY(30px) scale(.94) rotate(2deg);transition:opacity .5s ease,transform .65s cubic-bezier(.2,.75,.2,1)}
+.tv.on{opacity:1;transform:none}
+.tour-dots{display:flex;gap:10px;margin-top:34px}
+.td{display:flex;flex-direction:column;gap:8px;align-items:flex-start;background:none;border:0;padding:4px 0;cursor:pointer;font:700 13.5px var(--display);color:var(--low);flex:1;max-width:130px;text-align:left}
+.td i{display:block;width:100%;height:4px;border-radius:4px;background:var(--border);overflow:hidden;position:relative}
+.td i::after{content:"";position:absolute;inset:0;background:var(--accent-deep);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.td.on{color:var(--ink)}.td.on i::after,.td.done i::after{transform:scaleX(1)}
+html:not(.js) .tour{height:auto;padding:96px 0}
+html:not(.js) .tour-pin{position:static;height:auto}
+html:not(.js) .ts,html:not(.js) .tv{grid-area:auto;opacity:1;transform:none;margin-bottom:40px}
+html:not(.js) .tour-dots{display:none}
+
+/* share card (drawn) */
+.sc{position:relative;width:100%;aspect-ratio:9/16;font-size:calc(var(--cw)/25);background:var(--sc-bg);color:var(--sc-ink);border-radius:22px;overflow:hidden;padding:1.9em 1.8em 1.3em;display:flex;flex-direction:column;box-shadow:0 26px 50px var(--shadow-strong),0 0 0 1px var(--bezel-ring);font-family:var(--body)}
+.sc::before{content:"";position:absolute;left:-6em;top:-6em;width:20em;height:20em;border-radius:50%;background:radial-gradient(circle,var(--sc-orbit),transparent 70%)}
+.sc-rings{position:absolute;right:-5em;top:-5em;width:17em;height:17em;border-radius:50%;border:1px solid var(--sc-orbit);box-shadow:0 0 0 3.2em transparent,inset 0 0 0 3.2em transparent}
+.sc-rings::after{content:"";position:absolute;inset:3em;border-radius:50%;border:1px solid var(--sc-orbit)}
+.sc-flowie{position:absolute;right:1.3em;top:1.2em;width:5.4em}
+.sc>*:not(.sc-rings):not(.sc-flowie){position:relative}
+.sc-head{display:flex;align-items:center;gap:.8em}
+.sc-av{width:3.4em;height:3.4em;border-radius:1.7em 1.7em 1.7em .4em;display:grid;place-items:center;color:#fff}
+.sc-av .ico{width:1.7em;height:1.7em}
+.sc-head small,.sc-k{display:block;font:800 .72em var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--sc-mid)}
+.sc-head b{font:800 1.7em/1 var(--display)}
+.sc-big{font:800 4.6em/1 var(--display);margin-top:.55em;letter-spacing:-.02em}
+.sc-big span{font:700 .26em var(--display);color:var(--sc-mid);margin-left:.3em;letter-spacing:0}
+.sc-line{margin:.35em 0 0;font-size:1.05em;font-weight:600}
+.hm{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:.26em;margin-top:1.3em}
+.hm-tiles{margin-top:1em}
+.hm i{display:block;aspect-ratio:1;border-radius:.22em;background:var(--sc-cell)}
+.hm i.e{background:var(--sc-hab-m)}.hm i.r{background:var(--sc-hab)}.hm i.t{box-shadow:0 0 0 .14em var(--sc-accent)}
+.sc-bracket{margin-top:.55em;padding-top:.35em;border-top:.14em solid var(--sc-hab);font:700 .78em var(--display);color:var(--sc-mid);margin-left:auto;width:79%}
+.sc-legend{display:flex;gap:.9em;margin-top:auto;font:700 .74em var(--display);color:var(--sc-mid);flex-wrap:wrap}
+.sc-legend i{display:inline-block;width:.9em;height:.9em;border-radius:.2em;margin-right:.35em;vertical-align:-.1em}
+.sc-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--sc-border);padding-top:.8em;margin-top:.9em;font-size:.72em;font-weight:600;color:var(--sc-mid)}
+.sc-foot b{font:800 1.9em/1 var(--display);color:var(--sc-ink)}
+.sc-foot b i{display:inline-block;width:.24em;height:.24em;border-radius:50%;background:var(--sc-accent);margin-left:.12em}
+.rc-t small{display:block;font:700 .95em var(--display);color:var(--sc-mid)}
+.rc-t b{font:800 2.3em/1.05 var(--display);color:var(--sc-accent)}
+.rc-hero{background:var(--sc-panel);border:1px solid var(--sc-border);border-radius:1.1em;padding:.9em;margin-top:1em}
+.rc-hero b{font:800 2.2em/1 var(--display)}
+.rc-hero span{font:700 .8em var(--display);color:var(--sc-mid);margin-left:.4em}
+.hm.y{gap:.1em;margin-top:.7em}.hm.y i{border-radius:.1em}
+.hm.y i.l1{background:var(--sc-h1)}.hm.y i.l2{background:var(--sc-h2)}.hm.y i.l3{background:var(--sc-h3)}.hm.y i.l4{background:var(--sc-h4)}
+.rc-tiles{display:grid;grid-template-columns:1fr 1fr;gap:.55em;margin-top:.6em}
+.rc-tiles div{background:var(--sc-panel);border:1px solid var(--sc-border);border-radius:.9em;padding:.6em .75em}
+.rc-tiles b{display:block;font:800 1.5em/1.1 var(--display)}
+.rc-tiles span{font:700 .72em var(--display);color:var(--sc-mid)}
+.rc .sc-foot{margin-top:auto}
+.rc-line{display:flex;align-items:center;gap:.5em;margin-top:.55em;background:var(--sc-panel);border:1px solid var(--sc-border);border-radius:.9em;padding:.6em .75em;font:700 .85em var(--display);color:var(--sc-mid)}
+.rc-line b{color:var(--sc-ink)}
+.rc-line .ico{width:1.3em;height:1.3em;color:var(--sc-accent)}
+.rc-bars{display:flex;align-items:flex-end;gap:.3em;height:6.4em;margin-top:.7em;background:var(--sc-panel);border:1px solid var(--sc-border);border-radius:.9em;padding:.6em .7em}
+.rc-bars i{flex:1;border-radius:.2em .2em 0 0;background:var(--sc-h3)}
+
+/* responsive */
+@media (max-width:980px){
+  .tour-grid{grid-template-columns:1fr minmax(0,340px);gap:32px}
+  .hero .wrap,.priv .wrap{grid-template-columns:1fr}
+  .stage{height:600px;max-width:520px;margin:0 auto;width:100%}
+  .feat{grid-template-columns:1fr 1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:720px){
+  .tour{height:calc(var(--n) * 85svh + 10svh)}
+  .tour-pin{top:70px;height:calc(100svh - 70px);align-items:flex-start;padding-top:16px}
+  .tour-grid{grid-template-columns:1fr;gap:14px}
+  .tour-vis{order:-1}
+  .an-phone{height:min(420px,calc(100svh - 330px))}
+  .sh{--cw:min(220px,calc((100svh - 330px)*.5625))}
+  .an-list,.an-phone .float{display:none}
+  .tour .sec-h{font-size:26px}
+  .tour .sec-p{font-size:15.5px;margin-top:8px}
+  .tour .kicker{margin-bottom:6px}
+  .tour-dots{margin-top:14px;gap:6px}
+  .td{font-size:11px}
+  .tgl{width:40px;height:40px}
+  .top .wrap{gap:10px}
+  .top .btn{white-space:nowrap;padding:11px 14px;font-size:14px}
+  .brand{font-size:23px}
+  .top nav{display:none}
+  .top .btn{margin-left:auto;padding:11px 16px;font-size:14.5px}
+  .hero{padding-top:30px}
+  .wl-row{flex-direction:column}
+  .wl .btn{width:100%}
+  .stage{height:640px}
+  .phone{width:236px}
+  .p-main{margin-left:-108px;top:104px}
+  .app .acts span:nth-child(3){display:none}
+  .p-back{width:190px;margin-left:46px;top:76px}
+  .glider{width:112px;left:-2px;top:-4px}
+  .glide-path{display:none}
+  .f1{display:none}.f2{right:0;bottom:24px}
+  section{padding:72px 0}
+  .feat,.priv-list,.plans,.stats .wrap{grid-template-columns:1fr}
+  .priv,.cta{border-radius:28px;margin:0 10px}
+  .sleepy{width:120px;margin:24px 0 -70px}
+  footer .cols{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5l10 -10"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z M16 3v4M8 3v4M4 11h16"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6 M9 17v1a3 3 0 0 0 6 0v-1"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></symbol>
+  <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4" r="1"/><path d="M7 21l3 -4M16 21l-2 -4l-3 -3l1 -6M6 12l2 -3l4 -1l3 3l3 1"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0M3 6v13M12 6v13M21 6v13"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M7.5 19.4c2.6 2.1 6.4 2.1 9 0c2.6 -2.1 3.3 -5.7 1.6 -8.5l-4.9 -7.3c-.4 -.6 -1.3 -.8 -1.9 -.4a1.4 1.4 0 0 0 -.4 .4l-4.9 7.3c-1.7 2.8 -1 6.4 1.6 8.5z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3c.1 0 .3 0 .4 0a7.5 7.5 0 0 0 7.9 12.4a9 9 0 1 1 -8.3 -12.4z"/></symbol>
+  <symbol id="i-journal" viewBox="0 0 24 24"><path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-11a1 1 0 0 1 -1 -1v-14a1 1 0 0 1 1 -1zM9 4v16M13 8h2M13 12h2"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6 -6l4 4l8 -8M14 7h7v7"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="9"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></symbol>
+  <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="2"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10M10 12h4"/></symbol>
+  <symbol id="i-sun2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 10.9c-.1 -.5 -.3 -1 -.6 -1.5c-2.4 -3.4 -1.3 -6.4 .6 -8.4c-.2 3.8 4 5 5.4 9c1.1 3.3 -.6 7.5 -4.4 8.5c-3.6 1 -7 -1.6 -7 -5.4c0 -1.5 .6 -3 1.6 -4c.2 2.2 2.6 3.2 4.4 1.8z"/></symbol>
+  <symbol id="i-calday" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2zM16 3v4M8 3v4M4 11h16M8 15h2v2h-2z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 13h4v7h-4zM10 9h4v11h-4zM17 5h4v15h-4z"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M11 19h5.5a3.5 3.5 0 0 0 0 -7h-8a3.5 3.5 0 0 1 0 -7h4.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M11 4h2M12 17v.01"/></symbol>
+  <symbol id="i-user-off" viewBox="0 0 24 24"><path d="M8.2 4.2a4 4 0 0 1 5.6 5.6M6 21v-2a4 4 0 0 1 4 -4h4c.3 0 .6 0 .9 .1M18 18v3M3 3l18 18"/></symbol>
+  <symbol id="i-ad-off" viewBox="0 0 24 24"><path d="M9 5h10a2 2 0 0 1 2 2v10M18.8 18.8a2 2 0 0 1 -.8 .2h-12a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 1.2 -1.8M7 15v-4a2 2 0 0 1 2 -2M11 11v4M3 3l18 18"/></symbol>
+  <symbol id="i-toggle" viewBox="0 0 24 24"><circle cx="8" cy="12" r="2"/><rect x="2" y="6" width="20" height="12" rx="6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3M9 12l2 2l4 -4"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6l9 -6"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M12 2l1.6 4.2l3.1-1.3l-.6 3.6l4.2-.4l-2.5 3.1l2.7 1.5l-4.2 1.4l.9 2.9l-3.8-1.3l-.4 5.3h-2l-.4-5.3l-3.8 1.3l.9-2.9l-4.2-1.4l2.7-1.5l-2.5-3.1l4.2.4l-.6-3.6l3.1 1.3z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1l6.6 .8l-4.9 4.6l1.3 6.6l-5.9 -3.3l-5.9 3.3l1.3 -6.6l-4.9 -4.6l6.6 -.8z"/></symbol>
+</svg>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Flowie home"><img src="assets/icon-96.webp" alt="" width="38" height="38">Flowie</a>
+    <nav aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#stats">Stats</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#pricing">Free &amp; Pro</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-dark waitlist-only" href="#waitlist">Join the waitlist</a>
+    <a class="btn btn-dark live-only" href="https://play.google.com/store/apps/details?id=com.plasticzombieang.flowie">Get the app</a>
+    <button class="tgl" id="tgl" type="button" aria-label="Switch to dark mode"><svg class="ico th-light"><use href="#i-moon"/></svg><svg class="ico th-dark"><use href="#i-sun2"/></svg></button>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="chip waitlist-only"><span class="dot"></span>Habit tracker for Android · Coming soon</span>
+      <span class="chip live-only"><span class="dot"></span>Habit tracker for Android · Out now</span>
+      <h1>Fallen,<br>not <em>finished.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 50 4, 120 4, 197 12"/></svg></em></h1>
+      <p class="lead">Flowie is a gentle habit tracker that <b>expects bad days</b>. Miss one, pick up the next, and help a little flying squirrel find its way home with every check-in.</p>
+
+      <div id="waitlist" class="waitlist-only">
+        <form class="wl" name="waitlist" method="POST" action="thanks.html" data-netlify="true" netlify-honeypot="company" id="wl-form">
+          <input type="hidden" name="form-name" value="waitlist">
+          <p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+          <div class="wl-row">
+            <label class="sr" for="wl-email">Email address</label>
+            <input id="wl-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+            <button class="btn btn-accent" type="submit">Join the waitlist</button>
+          </div>
+          <p class="wl-consent">We'll only use your email to tell you when Flowie launches. <a href="privacy.html#website">Privacy Policy</a></p>
+          <p class="wl-msg err" id="wl-err" role="alert" hidden>Sorry, that didn't go through. Please try again in a moment.</p>
+        </form>
+        <div class="wl wl-done" id="wl-done" hidden role="status">
+          <img src="assets/flowie-acorn.webp" alt="" width="64" height="66">
+          <div><h3>You're on the list!</h3><p>We'll email you once, the day Flowie lands on Google Play.</p></div>
+        </div>
+        <p class="fine">
+          <span><svg class="ico"><use href="#i-mail"/></svg>One email at launch. No spam.</span>
+          <span><svg class="ico"><use href="#i-shield"/></svg>Unsubscribe any time</span>
+        </p>
+      </div>
+
+      <div class="live-only">
+        <!-- Replace this block with Google's official "Get it on Google Play" badge image (see README). -->
+        <a class="play" href="https://play.google.com/store/apps/details?id=com.plasticzombieang.flowie">
+          <svg class="play-tri" viewBox="0 0 28 30" aria-hidden="true"><path d="M2 1.5l15 13.5L2 28.5z" fill="#34A853"/><path d="M2 1.5l20 11l-5 2.5z" fill="#4285F4"/><path d="M2 28.5l15-13.5l5 2.5z" fill="#EA4335"/><path d="M17 15l5-2.5l4 2.5l-4 2.5z" fill="#FBBC04"/></svg>
+          <span><small>Get it on</small><strong>Google Play</strong></span>
+        </a>
+        <div class="rating">
+          <span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
+          <span><span class="todo">[4.8]</span> on Google Play · <span class="todo">[1,200]</span> reviews</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage" aria-label="Flowie app screens">
+      <svg class="glide-path" viewBox="0 0 330 260" aria-hidden="true"><path d="M30 40 C 120 0, 200 60, 250 140 S 300 240, 320 250"/></svg>
+      <img class="glider" src="assets/flowie-glide.webp" alt="Flowie the flying squirrel gliding" width="230" height="163">
+
+      <div class="phone p-back"><div class="scr"><img src="assets/screen-glide.webp" alt="Story scene: Flowie leaps between trees in an autumn forest" width="480" height="1077"></div></div>
+
+      <div class="phone p-main" role="img" aria-label="Flowie dashboard showing this week's progress and today's habits">
+        <div class="scr">
+          <div class="app" aria-hidden="true">
+            <div class="sb"><span>9:41</span><span><i></i></span></div>
+            <div class="date">Thursday, Jan 7</div>
+            <div class="hello">Good morning <svg class="ico"><use href="#i-sun"/></svg>
+              <span class="acts"><span><svg class="ico"><use href="#i-cal"/></svg></span><span><svg class="ico"><use href="#i-bell"/></svg></span><span><svg class="ico"><use href="#i-gear"/></svg></span></span></div>
+            <div class="wk">This week <b>82% avg</b></div>
+            <div class="days">
+              <div>Mo<span>4</span></div><div>Tu<span>5</span></div><div>We<span class="p">6</span></div><div class="today">Th<span class="p">7</span></div><div>Fr<span class="e">8</span></div><div>Sa<span class="e">9</span></div><div>Su<span class="e">10</span></div>
+            </div>
+            <div class="tabs"><span class="on">Quick</span><span>Weekly</span><span>Streak</span><span>Quotes</span></div>
+            <div class="hb" style="background:var(--a-green-bg)"><span class="av" style="background:var(--a-green)"><svg class="ico"><use href="#i-walk"/></svg></span><div><h4>Walk</h4><p>2 / 2 km · done</p></div><span class="ck done" style="background:var(--a-green)"><svg class="ico"><use href="#i-check"/></svg></span></div>
+            <div class="hb" style="background:var(--a-violet-bg)"><span class="av" style="background:var(--a-violet)"><svg class="ico"><use href="#i-book"/></svg></span><div><h4>Read</h4><p>20 pages a day</p></div><span class="ck done" style="background:var(--a-violet)"><svg class="ico"><use href="#i-check"/></svg></span></div>
+            <div class="hb" style="background:var(--a-mint-bg)"><span class="av" style="background:var(--a-mint)"><svg class="ico"><use href="#i-drop"/></svg></span><div><h4>Water</h4><p>6 / 8 glasses</p></div><span class="ck" style="color:var(--a-mint)"><svg class="ico"><use href="#i-plus"/></svg></span></div>
+            <div class="hb" style="background:var(--a-gold-bg)"><span class="av" style="background:var(--a-gold)"><svg class="ico"><use href="#i-moon"/></svg></span><div><h4>Sleep by 11</h4><p>4 of 5 this week</p></div><span class="ck"></span></div>
+            <div class="hb" style="background:var(--a-pink-bg)"><span class="av" style="background:var(--a-pink)"><svg class="ico"><use href="#i-leaf"/></svg></span><div><h4>Meditate</h4><p>10 min · not yet</p></div><span class="ck"></span></div>
+            <div class="nav"><span><svg class="ico"><use href="#i-journal"/></svg></span><span class="fab"><svg class="ico"><use href="#i-plus"/></svg></span><span><svg class="ico"><use href="#i-trend"/></svg></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="float f1"><span class="badge" style="background:var(--green-bg);color:var(--c-green)"><svg class="ico" style="width:18px;height:18px"><use href="#i-check"/></svg></span><span>Walk done<small>12 check-ins this month</small></span></div>
+      <div class="float f2"><span class="badge" style="background:var(--peach);color:var(--accent-deep)"><svg style="width:17px;height:17px;fill:currentColor"><use href="#i-star"/></svg></span><span>New chapter<small>Chapter 4 · The leap</small></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS (live only) -->
+<div class="stats live-only">
+  <div class="wrap">
+    <div class="stat"><strong><span class="todo">[10K+]</span></strong><span>downloads on Google Play</span></div>
+    <div class="stat"><strong><span class="todo">[4.8]</span></strong><span>average rating from <span class="todo">[1,200]</span> reviews</span></div>
+    <div class="stat"><strong><span class="todo">[50K+]</span></strong><span><span class="todo">[habits created]</span></span></div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="wrap">
+    <p class="kicker">Why habits slip</p>
+    <h2 class="sec-h">Most habits don't fail on day one. They fail the first time life gets in the way.</h2>
+    <p class="sec-p">Pick what got you off track last time. Here's how Flowie has your back.</p>
+    <div class="feat">
+      <div class="card fix"><div class="ic" style="background:var(--peach);color:var(--accent-deep)"><svg class="ico"><use href="#i-bell"/></svg></div>
+        <p class="lbl">Last time</p><h3>Missed a day and gave up</h3>
+        <p class="lbl now">This time</p><p>A reminder at your time, and a nudge to come back.</p>
+        <div class="tags"><span class="tag"><svg class="ico"><use href="#i-bell"/></svg>Reminders</span><span class="tag"><svg class="ico"><use href="#i-moon"/></svg>Evening check-in</span></div></div>
+      <div class="card fix"><div class="ic" style="background:var(--gold-bg);color:var(--c-gold)"><svg class="ico"><use href="#i-bell"/></svg></div>
+        <p class="lbl">Last time</p><h3>Forgot to do it</h3>
+        <p class="lbl now">This time</p><p>A reminder at the time you choose, on your lock screen.</p>
+        <div class="tags"><span class="tag"><svg class="ico"><use href="#i-bell"/></svg>Reminders</span></div></div>
+      <div class="card fix"><div class="ic" style="background:var(--pink-bg);color:var(--c-pink)"><svg class="ico"><use href="#i-star"/></svg></div>
+        <p class="lbl">Last time</p><h3>Lost motivation after a few days</h3>
+        <p class="lbl now">This time</p><p>Every check-in moves Flowie's story forward.</p>
+        <div class="tags"><span class="tag"><svg class="ico"><use href="#i-star"/></svg>Milestones</span></div></div>
+      <div class="card fix"><div class="ic" style="background:var(--mint-bg);color:var(--c-mint)"><svg class="ico"><use href="#i-target"/></svg></div>
+        <p class="lbl">Last time</p><h3>Started too big</h3>
+        <p class="lbl now">This time</p><p>Your weekly report suggests a target you can hit.</p>
+        <div class="tags"><span class="tag"><svg class="ico"><use href="#i-chart"/></svg>Weekly report<b class="pro">PRO</b></span></div></div>
+      <div class="card fix"><div class="ic" style="background:var(--violet-bg);color:var(--c-violet)"><svg class="ico"><use href="#i-archive"/></svg></div>
+        <p class="lbl">Last time</p><h3>Life got busy</h3>
+        <p class="lbl now">This time</p><p>Archive a habit for a while. Archived days don't break your streak.</p>
+        <div class="tags"><span class="tag"><svg class="ico"><use href="#i-archive"/></svg>Archive</span></div></div>
+      <div class="card fix"><div class="ic" style="background:var(--green-bg);color:var(--c-green)"><svg class="ico"><use href="#i-trend"/></svg></div>
+        <p class="lbl">Last time</p><h3>Couldn't see any progress</h3>
+        <p class="lbl now">This time</p><p>Streaks, trends and heatmaps for every habit.</p>
+        <div class="tags"><span class="tag"><svg class="ico"><use href="#i-trend"/></svg>Analytics<b class="pro">PRO</b></span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRACK & SHARE: pinned carousel, steps change as you scroll -->
+<section id="stats" class="tour" style="--n:4">
+  <div class="tour-pin">
+    <div class="wrap tour-grid">
+      <div class="tour-text">
+        <p class="kicker">Track and share your stats</p>
+        <div class="tour-slides">
+        <div class="ts on" data-i="0"><h2 class="sec-h">See how far you've come.</h2><p class="sec-p">Analytics turns your check-ins into streaks, trends and heatmaps for every habit, so progress is something you can actually see.</p><ul class="an-list">
+          <li><svg class="ico"><use href="#i-flame"/></svg>Current and best streaks</li>
+          <li><svg class="ico"><use href="#i-grid"/></svg>A heatmap for every habit</li>
+          <li><svg class="ico"><use href="#i-calday"/></svg>Your best day and best time</li>
+          <li><svg class="ico"><use href="#i-trend"/></svg>Completion rate and habit strength</li>
+        </ul></div>
+        <div class="ts" data-i="1"><h2 class="sec-h">Hit a milestone? Flowie makes the card.</h2><p class="sec-p">Reach a milestone and your numbers become a card worth sharing: the distance, your completions, your best streak and how quickly you bounce back.</p></div>
+        <div class="ts" data-i="2"><h2 class="sec-h">Show every day of the streak.</h2><p class="sec-p">The heatmap card lays out the whole run, day by day, so everyone can see the work behind the number.</p></div>
+        <div class="ts" data-i="3"><h2 class="sec-h">Your whole year in one card.</h2><p class="sec-p">At the start of each year, and again halfway through, Flowie recaps your completions, longest streak, perfect days and milestones, ready to share.</p></div>
+        </div>
+        <div class="tour-dots" role="tablist" aria-label="Stats and share cards"><button type="button" class="td on" data-i="0" role="tab"><i></i><span>Analytics</span></button><button type="button" class="td" data-i="1" role="tab"><i></i><span>Milestone card</span></button><button type="button" class="td" data-i="2" role="tab"><i></i><span>Heatmap card</span></button><button type="button" class="td" data-i="3" role="tab"><i></i><span>Year in review</span></button></div>
+      </div>
+      <div class="tour-vis">
+        <div class="tv on" data-i="0"><div class="an-phone">
+        <div class="phone"><div class="scr">
+          <img class="th-light" src="assets/analytics-light.webp" alt="Flowie Analytics: 352 check-ins, a 47-day best streak and a 78% completion rate" loading="lazy" width="480" height="964">
+          <img class="th-dark" src="assets/analytics-dark.webp" alt="Flowie Analytics in dark mode for the Read habit: good progress, 17-day best streak, 100% recovery rate" loading="lazy" width="480" height="964">
+        </div></div>
+        <div class="float"><span class="badge" style="background:var(--pink-bg);color:var(--c-pink)"><svg class="ico" style="width:18px;height:18px"><use href="#i-chart"/></svg></span><span>Analytics<small>Part of Flowie Pro</small></span></div>
+      </div>
+    </div>
+        <div class="tv" data-i="1"><div class="sh"><img class="sh-img" src="assets/card-run.webp" alt="Share card: Run, 138 km since 22 Nov, 29 completions, 9 weeks best streak, 97% recovery rate" loading="lazy" width="480" height="770"></div></div>
+        <div class="tv" data-i="2"><div class="sh"><div class="sc" role="img" aria-label="Heatmap share card: Read, 100 days in a row">
+        <div class="sc-rings"></div><img class="sc-flowie" src="assets/flowie-acorn.webp" alt="" loading="lazy" width="240" height="249">
+        <div class="sc-head"><span class="sc-av" style="background:var(--sc-hab)"><svg class="ico"><use href="#i-book"/></svg></span><div><small>Learning</small><b>Read</b></div></div>
+        <div class="sc-big">100<span>days in a row</span></div>
+        <p class="sc-line">Day after day, it held.</p>
+        <div class="hm" id="hm-run"></div>
+        <div class="sc-bracket">Run started 10 Sep</div>
+        <div class="rc-tiles hm-tiles"><div><b>112</b><span>days, best run</span></div><div><b>94%</b><span>completion rate</span></div></div>
+        <div class="sc-legend"><span><i style="background:var(--sc-hab)"></i>This run</span><span><i style="background:var(--sc-hab-m)"></i>Earlier</span><span><i style="background:var(--sc-cell)"></i>Missed</span></div>
+        <div class="sc-foot"><span>Build habits. Rebuild yourself.</span><b>flowie<i></i></b></div>
+      </div></div></div>
+        <div class="tv" data-i="3"><div class="sh"><div class="sc rc" role="img" aria-label="Year in review card: 2026, 1,284 completions, 301 days you showed up, 46-day longest streak">
+        <div class="sc-rings"></div><img class="sc-flowie" src="assets/flowie-acorn.webp" alt="" loading="lazy" width="240" height="249">
+        <div class="rc-t"><small>Look back at your past Year</small><b>2026</b></div>
+        <div class="rc-hero"><b>1,284</b><span>completions</span><div class="hm y" id="hm-year"></div></div>
+        <div class="rc-tiles"><div><b>301</b><span>days you showed up</span></div><div><b>46 days</b><span>longest streak</span></div><div><b>88</b><span>perfect days</span></div><div><b>14</b><span>milestones</span></div></div>
+        <div class="rc-line"><svg class="ico"><use href="#i-trend"/></svg>Bounced back <b>23</b> times</div>
+        <div class="rc-bars" id="rc-bars"></div>
+        <div class="sc-foot"><span>Build habits. Rebuild yourself.</span><b>flowie<i></i></b></div>
+      </div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVACY -->
+<section id="privacy" class="priv">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Private by design</p>
+      <h2 class="sec-h">Your habits stay on your phone.</h2>
+      <p class="sec-p">Flowie has no accounts and no cloud. What you track is yours, and we never receive it.</p>
+      <a class="btn" href="privacy.html">Read the Privacy Policy</a>
+      <img class="sleepy" src="assets/flowie-acorn.webp" alt="" loading="lazy" width="240" height="249">
+    </div>
+    <div class="priv-list">
+      <div class="priv-item"><svg class="ico"><use href="#i-phone"/></svg><b>Stored on your device</b><p>Habits, check-ins, journal and settings live in the app's private storage.</p></div>
+      <div class="priv-item"><svg class="ico"><use href="#i-user-off"/></svg><b>No sign-up</b><p>No account, no email, no password. Open the app and start.</p></div>
+      <div class="priv-item"><svg class="ico"><use href="#i-ad-off"/></svg><b>No ads, ever</b><p>We don't sell data, show ads or use advertising IDs.</p></div>
+      <div class="priv-item"><svg class="ico"><use href="#i-toggle"/></svg><b>Usage sharing is opt-in</b><p>App usage data is only shared if you say yes, and you can switch it off any time.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="center">
+      <p class="kicker">Free &amp; Pro</p>
+      <h2 class="sec-h">Free to start. Pro when you want more.</h2>
+      <p class="sec-p">The free version is a complete habit tracker, not a trial. Pro adds room to grow.</p>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <h3>Free</h3><p class="sub">Forever, no card needed</p>
+        <ul>
+          <li><svg class="ico"><use href="#i-check"/></svg>Up to 5 habits, every habit type</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>The full Flowie story</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Reminders and journal</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Share cards and your yearly recap</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Local backup</li>
+        </ul>
+      </div>
+      <div class="plan pro">
+        <h3>Pro</h3><p class="sub">Optional subscription with a free trial</p>
+        <ul>
+          <li><svg class="ico"><use href="#i-check"/></svg>Unlimited habits</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Analytics and the weekly report</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>All home-screen widgets</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>All 6 themes</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Everything in Free</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="center"><p class="kicker">Questions</p><h2 class="sec-h">Good to know</h2></div>
+    <div class="faq">
+      <details class="waitlist-only"><summary>When does Flowie launch?</summary><p>We're in final testing now. Join the waitlist and we'll send you one email on the day Flowie is available on Google Play.</p></details>
+      <details><summary>Is Flowie on iPhone?</summary><p>Not yet. Flowie is made for Android first.</p></details>
+      <details><summary>Is it really free?</summary><p>Yes. The free version has up to 5 habits, every habit type, the story, reminders and the journal. Pro is an optional subscription through Google Play, and you can cancel it there any time.</p></details>
+      <details><summary>Where is my data stored?</summary><p>On your phone, in the app's private storage. Flowie has no accounts and no cloud sync, so we never receive your habits or journal. You can make a local backup file whenever you like.</p></details>
+      <details><summary>What happens if I miss a day?</summary><p>Nothing bad. Pick up the next day. Flowie's story moves forward with your lifetime check-ins and never goes backwards, and during a busy patch you can archive a habit without breaking your streak.</p></details>
+      <details class="waitlist-only"><summary>What do you do with my waitlist email?</summary><p>We use it only to tell you when Flowie launches, and we delete the list afterwards. You can ask us to remove it at any time. Details are in the <a href="privacy.html#website">Privacy Policy</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta">
+  <img src="assets/flowie-joy.webp" alt="" loading="lazy" width="300" height="253">
+  <h2 class="sec-h waitlist-only">Be there on day one.</h2>
+  <h2 class="sec-h live-only">Start your first habit today.</h2>
+  <p class="sec-p" style="margin-left:auto;margin-right:auto">Fallen, not finished. That goes for Flowie, and for you.</p>
+  <a class="btn btn-accent waitlist-only" href="#waitlist">Join the waitlist</a>
+  <a class="play live-only" href="https://play.google.com/store/apps/details?id=com.plasticzombieang.flowie">
+    <svg class="play-tri" viewBox="0 0 28 30" aria-hidden="true"><path d="M2 1.5l15 13.5L2 28.5z" fill="#34A853"/><path d="M2 1.5l20 11l-5 2.5z" fill="#4285F4"/><path d="M2 28.5l15-13.5l5 2.5z" fill="#EA4335"/><path d="M17 15l5-2.5l4 2.5l-4 2.5z" fill="#FBBC04"/></svg>
+    <span><small>Get it on</small><strong>Google Play</strong></span>
+  </a>
+</section>
+</main>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <a class="brand" href="#top"><img src="assets/icon-96.webp" alt="" width="38" height="38" loading="lazy">Flowie</a>
+      <p class="motto">Fallen, not finished.</p>
+      <p style="margin:0">A gentle habit tracker for Android.</p>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms of Use</a></li>
+        <li><a href="legal-notice.html">Legal notice (Impressum)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:[CONTACT EMAIL]"><span class="todo">[CONTACT EMAIL]</span></a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="legal-line">
+      <span>© 2026 <span class="todo">[FULL NAME / BUSINESS NAME]</span>. This site uses no cookies and no analytics.</span>
+      <span class="live-only">Google Play and the Google Play logo are trademarks of Google LLC.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var top=document.getElementById('top');
+  addEventListener('scroll',function(){top.classList.toggle('scrolled',scrollY>8)},{passive:true});
+
+  /* theme switch: remembers the choice, otherwise follows the system */
+  var root=document.documentElement, tg=document.getElementById('tgl'), mq=matchMedia('(prefers-color-scheme: dark)');
+  function cur(){return root.getAttribute('data-theme')||(mq.matches?'dark':'light')}
+  function label(){tg.setAttribute('aria-label',cur()==='dark'?'Switch to light mode':'Switch to dark mode')}
+  label(); mq.addEventListener&&mq.addEventListener('change',label);
+  tg.addEventListener('click',function(){var n=cur()==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('flowie-theme',n)}catch(e){}label()});
+
+  /* share-card heatmaps (sample data) */
+  var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+  var h=document.getElementById('hm-run'),cells=[],N=18*7,RUN=100;
+  for(var i=0;i<N;i++){var c='';if(i>=N-RUN)c='r';else if(i===N-RUN-1)c='';else c=rnd()<.72?'e':'';if(i===N-1)c+=' t';cells.push('<i class="'+c+'"></i>')}
+  h.innerHTML=cells.join('');
+  var y=document.getElementById('hm-year'),yc=[];
+  for(var j=0;j<53*7;j++){var r=rnd(),wk=Math.floor(j/7),boost=wk>30?.12:0,l=r<.16-boost?0:r<.38?1:r<.62?2:r<.86?3:4;yc.push('<i class="'+(l?'l'+l:'')+'"></i>')}
+  y.innerHTML=yc.join('');
+  document.getElementById('rc-bars').innerHTML=[62,70,58,75,80,72,66,84,90,88,95,100].map(function(v){return '<i style="height:'+v+'%"></i>'}).join('');
+
+
+  /* pinned stats carousel: the step follows the scroll position */
+  var tour=document.getElementById('stats');
+  if(tour){
+    var ts=tour.querySelectorAll('.ts'),tv=tour.querySelectorAll('.tv'),td=tour.querySelectorAll('.td'),n=ts.length,last=-1;
+    function step(){var r=tour.getBoundingClientRect(),span=tour.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/Math.max(1,span))),i=Math.min(n-1,Math.floor(p*n));
+      if(i===last)return;last=i;
+      for(var k=0;k<n;k++){ts[k].classList.toggle('on',k===i);tv[k].classList.toggle('on',k===i);td[k].classList.toggle('on',k===i);td[k].classList.toggle('done',k<i);td[k].setAttribute('aria-selected',k===i?'true':'false')}}
+    addEventListener('scroll',step,{passive:true});addEventListener('resize',function(){last=-1;step()});step();
+    [].forEach.call(td,function(b){b.addEventListener('click',function(){var i=+b.dataset.i,span=tour.offsetHeight-innerHeight;scrollTo({top:tour.offsetTop+span*(i+.5)/n,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})});
+  }
+  /* elements animate in as they scroll into view */
+  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var sel='.hero .chip,.hero h1,.hero .lead,#waitlist,.hero .live-only,.stage,.stat,section:not(.tour) .kicker,section:not(.tour) .sec-h,section:not(.tour) .sec-p,.card,.tour-text,.tour-vis,.priv-item,.priv .btn,.plan,.faq details,.cta>*,footer .cols>div';
+    var els=[].slice.call(document.querySelectorAll(sel));
+    els.forEach(function(el){var sib=[].filter.call(el.parentNode.children,function(x){return els.indexOf(x)>-1});el.style.transitionDelay=Math.min(sib.indexOf(el),6)*70+'ms';el.classList.add('rv')});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=e.target;t.classList.add('in');io.unobserve(t);setTimeout(function(){t.style.transitionDelay=''},1300)}})},{rootMargin:'0px 0px -8% 0px',threshold:.12});
+    els.forEach(function(el){io.observe(el)});
+  }
+  var f=document.getElementById('wl-form');
+  if(!f) return;
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var err=document.getElementById('wl-err'); err.hidden=true;
+    var btn=f.querySelector('button'); btn.disabled=true;
+    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
+      .then(function(r){ if(!r.ok) throw r.status; f.hidden=true; document.getElementById('wl-done').hidden=false; })
+      .catch(function(){ err.hidden=false; btn.disabled=false; });
+  });
+})();
+</script>
+</body>
+</html>
