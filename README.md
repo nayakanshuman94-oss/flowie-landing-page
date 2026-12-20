@@ -22,9 +22,10 @@ The site follows the visitor's system setting. The switch in the top-right corne
 ## Placeholders to fill before going public
 Yellow-highlighted `[...]` text: name / business name, postal address, contact email, phone, effective dates, retention periods, site address, and the email tool (Brevo) in Privacy Policy section 4.
 
-## Deploying (Netlify, drag and drop)
-1. Netlify → Deploys → drag this folder (without `.git`) onto the drop zone. Each deploy costs 15 of the free plan's 300 monthly credits.
-2. The waitlist needs Forms → Enable form detection once, then one more deploy.
+## Deploying (Netlify, from GitHub)
+1. Every merge or push to `main` deploys the site to production automatically. Each deploy costs 15 of the free plan's 300 monthly credits.
+2. Pull requests do not get a Deploy Preview (`netlify.toml` skips those builds), and other branches such as `live` are not deployed. Merge a branch into `main` to put it live.
+3. The waitlist needs Forms → Enable form detection once, then one more deploy.
 
 ## Page weight
 The landing page loads about 165 KB in 11 requests. Keep new images as WebP under about 30 KB each.
