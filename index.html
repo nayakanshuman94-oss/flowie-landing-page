@@ -101,6 +101,13 @@ h1,h2,h3{font-family:var(--display);line-height:1.08;margin:0;letter-spacing:-.0
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 26px/1 var(--display);color:var(--ink)}
 .brand img{width:38px;height:38px;border-radius:11px}
 .top nav{display:flex;gap:26px;margin-left:auto;font:600 15.5px var(--display)}
+.legal-dd{display:none;position:relative;order:5}
+.legal-dd summary{list-style:none;cursor:pointer;width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--ink);display:grid;place-items:center}
+.legal-dd summary .ico{width:20px;height:20px}
+.legal-dd summary::-webkit-details-marker{display:none}
+.legal-dd div{position:absolute;right:0;top:calc(100% + 6px);background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:8px;display:grid;min-width:180px;box-shadow:0 16px 36px var(--shadow)}
+.legal-dd a{text-decoration:none;padding:10px 12px;border-radius:10px;font:600 15px var(--display)}
+.legal-dd a:hover{background:var(--surface2)}
 .top nav a{text-decoration:none;color:var(--mid)}
 .top nav a:hover{color:var(--ink)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;text-decoration:none;font:700 16px/1 var(--display);border-radius:999px;padding:14px 22px;transition:transform .15s,box-shadow .15s,background .15s}
@@ -400,7 +407,11 @@ html:not(.js) .tour-dots{display:none}
   .top .btn{white-space:nowrap;padding:11px 14px;font-size:14px}
   .brand{font-size:23px}
   .top nav{display:none}
-  .top .btn{margin-left:auto;padding:11px 16px;font-size:14.5px}
+  .legal-dd{display:block}
+  .top .wrap{padding:0 16px}
+  .top .btn{margin-left:auto}
+  .sm-hide{display:none}
+  .top .btn{padding:11px 16px;font-size:14.5px}
   .hero{padding-top:30px}
   .wl-row{flex-direction:column}
   .wl .btn{width:100%}
@@ -418,6 +429,7 @@ html:not(.js) .tour-dots{display:none}
   .sleepy{width:120px;margin:24px 0 -70px}
   footer .cols{grid-template-columns:1fr}
 }
+@media (max-width:370px){.brand{font-size:0;gap:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none;transition:none}}
 </style>
 </head>
@@ -442,6 +454,7 @@ html:not(.js) .tour-dots{display:none}
   <symbol id="i-sun2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
   <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 10.9c-.1 -.5 -.3 -1 -.6 -1.5c-2.4 -3.4 -1.3 -6.4 .6 -8.4c-.2 3.8 4 5 5.4 9c1.1 3.3 -.6 7.5 -4.4 8.5c-3.6 1 -7 -1.6 -7 -5.4c0 -1.5 .6 -3 1.6 -4c.2 2.2 2.6 3.2 4.4 1.8z"/></symbol>
   <symbol id="i-calday" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2zM16 3v4M8 3v4M4 11h16M8 15h2v2h-2z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
   <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 13h4v7h-4zM10 9h4v11h-4zM17 5h4v15h-4z"/></symbol>
   <symbol id="i-route" viewBox="0 0 24 24"><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M11 19h5.5a3.5 3.5 0 0 0 0 -7h-8a3.5 3.5 0 0 1 0 -7h4.5"/></symbol>
@@ -458,14 +471,16 @@ html:not(.js) .tour-dots{display:none}
 <header class="top" id="top">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Flowie home"><img src="assets/icon-96.webp" alt="" width="38" height="38">Flowie</a>
-    <nav aria-label="Main">
-      <a href="#features">Features</a>
-      <a href="#stats">Stats</a>
-      <a href="#privacy">Privacy</a>
-      <a href="#pricing">Free &amp; Pro</a>
-      <a href="#faq">FAQ</a>
+    <nav aria-label="Legal pages">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="legal-notice.html">Legal notice</a>
     </nav>
-    <a class="btn btn-dark waitlist-only" href="#waitlist">Join the waitlist</a>
+    <details class="legal-dd">
+      <summary aria-label="Legal pages"><svg class="ico"><use href="#i-menu"/></svg></summary>
+      <div><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="legal-notice.html">Legal notice</a></div>
+    </details>
+    <a class="btn btn-dark waitlist-only" href="#waitlist">Join <span class="sm-hide">the </span>waitlist</a>
     <a class="btn btn-dark live-only" href="https://play.google.com/store/apps/details?id=com.plasticzombieang.flowie">Get the app</a>
     <button class="tgl" id="tgl" type="button" aria-label="Switch to dark mode"><svg class="ico th-light"><use href="#i-moon"/></svg><svg class="ico th-dark"><use href="#i-sun2"/></svg></button>
   </div>
@@ -801,6 +816,12 @@ html:not(.js) .tour-dots{display:none}
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=e.target;t.classList.add('in');io.unobserve(t);setTimeout(function(){t.style.transitionDelay=''},1300)}})},{rootMargin:'0px 0px -8% 0px',threshold:.12});
     els.forEach(function(el){io.observe(el)});
   }
+  /* "Join the waitlist" buttons: back to the top and into the email field */
+  [].forEach.call(document.querySelectorAll('a[href="#waitlist"]'),function(a){a.addEventListener('click',function(e){
+    var em=document.getElementById('wl-email'); if(!em||em.offsetParent===null) return;
+    e.preventDefault(); var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    scrollTo({top:0,behavior:rm?'auto':'smooth'}); setTimeout(function(){em.focus({preventScroll:true})},rm?0:450);
+  })});
   var f=document.getElementById('wl-form');
   if(!f) return;
   f.addEventListener('submit',function(e){
